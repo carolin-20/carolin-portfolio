@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VANA — Carolin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =========================
+   BASE STYLES
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f5f2ed;
+    color: #29251f;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: #ff5915;
+    color: #fff0d1;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px clamp(20px, 5vw, 72px);
+    border-bottom: 1px solid #ddd5ca;
+    animation: fadeDown 1s ease both;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand span {
+    color: #ff5915;
+}
+
+.back {
+    font-size: 14px;
+    transition: color .3s, transform .3s;
+}
+
+.back:hover {
+    color: #ff5915;
+    transform: translateX(-5px);
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro {
+    max-width: 1440px;
+    margin: auto;
+    padding: clamp(32px, 6vw, 84px)
+             clamp(20px, 4vw, 56px) 32px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: rise 1s .1s both;
+}
+
+h1 {
+    font-size: clamp(48px, 9vw, 110px);
+    letter-spacing: -.07em;
+    line-height: .9;
+    margin: 18px 0;
+    animation: rise 1.2s .2s both;
+}
+
+.intro p {
+    max-width: 650px;
+    line-height: 1.6;
+    animation: rise 1.2s .35s both;
+}
+
+.meta {
+    font-size: 13px;
+    color: #655c51;
+    animation: rise 1.2s .5s both;
+}
+
+/* =========================
+   PRESENTATION
+========================= */
+
+.deck {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.slide {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Original background image */
+
+.background {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Original transparent text */
+
+.text-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* =========================
+   TEXT ANIMATIONS
+========================= */
+
+/* Heading area */
+
+.heading-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 0 50% 0);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Paragraph area */
+
+.paragraph-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(50% 0 0 0);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Animate only the text */
+
+.motion .heading-mask .text-layer {
+    opacity: 0;
+    transform: translateY(6%);
+    transition:
+        opacity 1s ease,
+        transform 1.6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.motion .slide.active .heading-mask .text-layer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delayed paragraph animation */
+
+.motion .paragraph-mask .text-layer {
+    opacity: 0;
+    transform: translateY(3%);
+    transition:
+        opacity 1.2s ease .35s,
+        transform 1.6s cubic-bezier(.16, 1, .3, 1) .35s;
+}
+
+.motion .slide.active .paragraph-mask .text-layer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   COVER LOGO ANIMATION
+========================= */
+
+.motion .cover-text {
+    opacity: 0;
+    transform: translateY(3%) scale(.97);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.8s cubic-bezier(.16, 1, .3, 1);
+}
+
+.motion .slide.active .cover-text {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================
+   SINGLE TEXT REVEAL
+========================= */
+
+.motion .single-text {
+    opacity: 0;
+    transform: translateY(3%);
+
+    transition:
+        opacity 1.3s ease,
+        transform 1.6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.motion .slide.active .single-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   SCROLL PROGRESS
+========================= */
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #ff5915;
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    max-width: 1440px;
+    margin: auto;
+    padding: 60px clamp(20px, 4vw, 56px);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+}
+
+footer a {
+    transition: color .3s;
+}
+
+footer a:hover {
+    color: #ff5915;
+}
+
+a:focus-visible {
+    outline: 2px solid #a43c10;
+    outline-offset: 5px;
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .deck {
+        padding: 0;
+    }
+
+    footer {
+        padding: 35px 20px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .text-layer {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+}
+
+.motion .heading-mask, .motion .paragraph-mask {
+    opacity: 0;
+    transform: translateY(3%);
+    transition: opacity 1s ease, transform 1.6s cubic-bezier(.16,1,.3,1);
+}
+.motion .paragraph-mask { transition-delay: .35s; }
+.motion .slide.active .heading-mask, .motion .slide.active .paragraph-mask {
+    opacity: 1; transform: none;
+}
+.motion .heading-mask .text-layer, .motion .paragraph-mask .text-layer {
+    opacity: 1; transform: none; transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .heading-mask, .paragraph-mask { opacity: 1 !important; transform: none !important; }
+}
+
+.vana-title {
+    margin: 24px 0 20px;
+    line-height: 0;
+}
+
+.vana-logo {
+    display: block;
+    width: 320px;
+    max-width: 80%;
+    height: auto;
+}
+
+/* VANA NAVIGATION BAR */
+
+body {
+    overflow-x: clip;
+}
+
+.vana-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 11px 36px;
+
+    background: rgba(245, 242, 237, .85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    color: #29251f;
+    border-bottom: 1px solid rgba(40, 23, 15, .08);
+    animation: none;
+}
+
+.vana-nav .lg {
+    font: italic 500 30px/1 'Cormorant Garamond', Georgia, serif;
+    text-decoration: none;
+}
+
+.vana-nav .dt {
+    display: inline-block;
+    color: #ff5915;
+    animation: vanaDot 3.2s infinite;
+}
+
+.vana-nav ul {
+    display: flex;
+    gap: clamp(12px, 3vw, 34px);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.vana-nav ul a {
+    position: relative;
+    font: 500 13px 'Space Grotesk', sans-serif;
+    letter-spacing: .05em;
+    text-decoration: none;
+    text-transform: lowercase;
+}
+
+.vana-nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: #ff5915;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .45s ease;
+}
+
+.vana-nav ul a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+@keyframes vanaDot {
+    0%, 82%, 100% {
+        transform: none;
+    }
+    88% {
+        transform: translateY(-.3em);
+    }
+    94% {
+        transform: translateY(.02em);
+    }
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+
+    .vana-nav {
+        padding: 12px 16px;
+    }
+
+    .vana-nav .lg {
+        font-size: 26px;
+    }
+
+    .vana-nav ul {
+        gap: 12px;
+    }
+
+    .vana-nav ul a {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vana-nav .dt {
+        animation: none;
+    }
+}
+
+/* PROJECT CONCLUSION */
+
+.project-conclusion {
+    padding: 140px 24px 100px;
+    margin-top: 100px;
+    border-top: 1px solid #ff5915;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.project-conclusion h3 {
+    max-width: 750px;
+    margin: 30px auto;
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1.05;
+    font-weight: 500;
+    color: #29251f;
+}
+
+.project-conclusion p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #655c51;
+}
+
+.conclusion-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 65px;
+}
+
+.conclusion-credit span {
+    font-size: 9px;
+    letter-spacing: .16em;
+    color: #655c51;
+}
+
+.conclusion-credit strong {
+    font-size: 24px;
+    letter-spacing: -.05em;
+    color: #ff5915;
+}
+
+/* CLOSING INVITATION */
+
+.project-cta {
+    margin-top: 100px;
+    padding: 100px 24px 120px;
+    text-align: center;
+    border-top: 1px solid #ff5915;
+    background: transparent;
+    color: #29251f;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.project-cta > .mo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: #a43c10;
+}
+
+.project-cta h3 {
+    max-width: 750px;
+    margin: 28px auto 20px;
+    font-size: clamp(34px, 5vw, 64px);
+    line-height: 1.1;
+    font-weight: 500;
+}
+
+.project-cta p {
+    max-width: 480px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #655c51;
+}
+
+.project-cta a {
+    display: inline-block;
+    color: #a43c10;
+    font-size: 12px;
+    text-decoration: none;
+    border-bottom: 1px solid #ff5915;
+    padding-bottom: 6px;
+    transition: opacity .3s ease;
+}
+
+.project-cta a:hover {
+    opacity: .55;
+}
+
+.project-cta a span {
+    margin-left: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .project-conclusion {
+        padding: 90px 20px 70px;
+        margin-top: 60px;
+    }
+
+    .project-conclusion p {
+        font-size: 15px;
+    }
+
+    .project-cta {
+        margin-top: 60px;
+        padding: 75px 20px 90px;
+    }
+
+}
+
+/* DELAY FIRST PRESENTATION IMAGE */
+
+.deck > .slide:first-child {
+    animation: firstSlideReveal 1.4s
+               cubic-bezier(.16, 1, .3, 1)
+               1.8s both;
+}
+
+@keyframes firstSlideReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project-conclusion,
+.project-cta {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+/* CLOSING SECTION — CENTER ALIGNMENT */
+
+.project-cta {
+    min-height: calc(100svh - 60px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px !important;
+    margin: 0 !important;
+}
+
+/* =========================
+   VIEW OTHER PROJECTS
+========================= */
+
+.other-projects {
+    background: #F3F1ED;
+    color: #112250;
+    padding: 60px 6%;
+    border-top: 1px solid rgba(17,34,80,.2);
+}
+
+.other-projects-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.other-projects .op-label {
+    font-size: 11px;
+    letter-spacing: .18em;
+    margin-bottom: 15px;
+}
+
+.other-projects h2 {
+    font-size: clamp(32px, 4vw, 55px);
+    font-weight: 500;
+    letter-spacing: -.04em;
+    margin: 0 0 30px;
+}
+
+.other-projects h2 em {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+}
+
+/* PROJECT PREVIEW */
+
+.op-card {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(17,34,80,.2);
+    border-bottom: 1px solid rgba(17,34,80,.2);
+    text-decoration: none;
+    color: inherit;
+}
+
+.op-image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #E7E2CE;
+}
+
+.op-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.op-card:hover img {
+    transform: scale(1.045);
+}
+
+.op-info small {
+    font-size: 11px;
+    letter-spacing: .12em;
+}
+
+.op-info h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.op-info p {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.op-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.op-arrow {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #112250;
+    border-radius: 50%;
+    transition: .3s ease;
+}
+
+.op-card:hover .op-arrow {
+    background: #112250;
+    color: #E7E2CE;
+    transform: rotate(12deg);
+}
+
+.op-back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #112250;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: .12em;
+}
+
+.op-back:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .other-projects {
+        padding: 40px 6%;
+    }
+
+    .op-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .op-card img,
+    .op-arrow {
+        transition: none;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="vana-nav">
+
+    <a class="lg" href="index.html#top">
+        carolin prabu<span class="dt">.</span>
+    </a>
+
+    <nav aria-label="Main">
+        <ul>
+            <li><a href="index.html#work">back</a></li>
+            <li><a href="index.html#ab">about</a></li>
+            <li><a href="index.html#svc">services</a></li>
+            <li><a href="index.html#ct">contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main>
+
+<section class="intro">
+
+    <div class="eyebrow">
+        Self-initiated concept · 2026
+    </div>
+
+    <h1 class="vana-title">
+        <img src="assets/images/VANA/vana-logo.png"
+             alt="VANA"
+             class="vana-logo">
+        </h1>
+
+    <p>
+        Quiet beauty, everyday rituals. 
+        VANA is a conceptual botanical skincare brand 
+        exploring the relationship between nature and daily 
+        care. This self-initiated project was created 
+        exclusively for portfolio purposes and does not 
+        represent an existing brand or commercial client.
+    </p>
+
+    <div class="meta">
+        Visual identity / Art direction /
+        Packaging / Social media
+    </div>
+
+</section>
+
+<section class="deck"
+         aria-label="VANA brand identity presentation">
+
+<!-- PAGE 01 — COVER -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_1.png"
+         alt="VANA cover">
+
+    <img class="text-layer cover-text"
+         src="assets/images/VANA/texts/vana deck bg.png"
+         alt="VANA — A daily ritual for your skin">
+</div>
+
+<!-- PAGE 02 — THE BRAND -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_2.png"
+         alt="Brand introduction">
+
+    <div class="heading-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_2.png"
+             alt="A daily ritual for your skin">
+    </div>
+
+    <div class="paragraph-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_2.png"
+             alt="Brand description">
+    </div>
+</div>
+
+<!-- PAGE 03 — MOODBOARD -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_3.png"
+         alt="VANA moodboard"
+         loading="lazy">
+</div>
+
+<!-- PAGE 04 — THE WORDMARK -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_4.png"
+         alt="Wordmark introduction">
+
+    <div class="heading-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_4.png"
+             alt="A mark rooted in nature">
+    </div>
+
+    <div class="paragraph-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_4.png"
+             alt="Wordmark description">
+    </div>
+</div>
+
+<!-- PAGE 05 — PRIMARY LOGO -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_5.png"
+         alt="Primary logo"
+         loading="lazy">
+</div>
+
+<!-- PAGE 06 — LOGO VARIATIONS -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_6.png"
+         alt="Logo variations"
+         loading="lazy">
+</div>
+
+<!-- PAGE 07 — VISUAL LANGUAGE -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_7.png"
+         alt="Visual language">
+
+    <div class="heading-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_7.png"
+             alt="A language full of colour and character">
+    </div>
+
+    <div class="paragraph-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_7.png"
+             alt="Visual language description">
+    </div>
+</div>
+
+<!-- PAGE 08 — TYPOGRAPHY -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_8.png"
+         alt="Typography system"
+         loading="lazy">
+</div>
+
+<!-- PAGE 09 — TYPEFACE SHOWCASE
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_9.png"
+         alt="Typeface showcase"
+         loading="lazy">
+</div> -->
+
+<!-- PAGE 10 — COLOUR PALETTE -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_10.png"
+         alt="VANA colour palette"
+         loading="lazy">
+</div>
+
+<!-- PAGE 11 — GRAPHIC ELEMENTS -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_11.png"
+         alt="Graphic elements">
+
+    <div class="heading-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_11.png"
+             alt="Forms from nature">
+    </div>
+
+    <div class="paragraph-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_11.png"
+             alt="Botanical illustration description">
+    </div>
+</div>
+
+<!-- PAGE 12 — BOTANICAL ILLUSTRATIONS -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_12.png"
+         alt="Botanical illustrations"
+         loading="lazy">
+</div>
+
+<!-- PAGE 13 — PACKAGING DESIGN -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_13.png"
+         alt="Packaging design">
+
+    <div class="heading-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_13.png"
+             alt="Designed for daily care">
+    </div>
+
+    <div class="paragraph-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_13.png"
+             alt="Packaging description">
+    </div>
+</div>
+
+<!-- PAGE 14 — PACKAGING DIELINE -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_14.png"
+         alt="Packaging dieline"
+         loading="lazy">
+</div>
+
+<!-- PAGE 15 — DIGITAL EXPERIENCE -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_15.png"
+         alt="Digital experience">
+
+    <div class="heading-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_15.png"
+             alt="A visual expression of VANA">
+    </div>
+
+    <div class="paragraph-mask">
+        <img class="text-layer"
+             src="assets/images/VANA/texts/vana deck_15.png"
+             alt="Social media description">
+    </div>
+</div>
+
+<!-- PAGE 16 — SOCIAL MEDIA DESIGNS -->
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/deck/vana deck_16.png"
+         alt="Social media designs"
+         loading="lazy">
+</div>
+
+<!-- PAGE 17 — THANK YOU
+<div class="slide">
+    <img class="background"
+         src="assets/images/VANA/backgrounds/vana deck_17.png"
+         alt="Closing background">
+
+    <img class="text-layer single-text"
+         src="assets/images/VANA/texts/vana deck_17.png"
+         alt="Thank you for being here">
+</div> -->
+</section>
+
+</main>
+
+<section class="project-conclusion">
+
+    <h3>Finding beauty in the everyday.</h3>
+
+    <p>
+        From visual identity and botanical illustrations
+        to packaging and digital applications, VANA brings
+        together a distinctive visual language rooted in
+        nature and everyday rituals. A self-initiated
+        concept exploring how thoughtful design can
+        transform the ordinary into something meaningful.
+    </p>
+
+    <div class="conclusion-credit">
+        <span>DESIGNED BY</span>
+        <strong>CAROLIN PRABU.</strong>
+    </div>
+
+</section>
+
+
+
+<section class="project-cta">
+
+    <span class="mo">THAT'S A WRAP ✦</span>
+
+    <h3>Enjoyed looking through this project?</h3>
+
+    <p>
+        There's always another idea waiting to take shape.
+        Maybe yours could be next.
+    </p>
+
+    <a href="index.html#ct">
+        Have a project in mind? <span>↗</span>
+    </a>
+
+</section>
+
+<!-- VIEW OTHER PROJECTS -->
+
+<section class="other-projects">
+    <div class="other-projects-inner">
+
+        <div class="op-label">
+            KEEP EXPLORING
+        </div>
+
+        <h2>view other <em>projects.</em></h2>
+
+        <a class="op-card" href="pran.html">
+
+            <div class="op-image">
+                <img src="assets/images/pran-cover.png"
+                     alt="Pran Surgicals"
+                     loading="lazy">
+            </div>
+
+            <div class="op-info">
+
+                <small>CLIENT PROJECT · 2026</small>
+
+                <h3>Pran Surgicals</h3>
+
+                <p>Editorial &amp; digital design</p>
+
+                <span class="op-link">
+                    View project
+                    <span class="op-arrow">↗</span>
+                </span>
+
+            </div>
+
+        </a>
+
+        <a class="op-back" href="index.html#work">
+            ← BACK TO ALL WORK
+        </a>
+
+    </div>
+</section>
+
+<script>
+
+/* =========================
+   SCROLL TEXT ANIMATIONS
+========================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const slides = document.querySelectorAll(".slide");
+
+    if (
+        !reducedMotion &&
+        "IntersectionObserver" in window
+    ) {
+
+        document.body.classList.add("motion");
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0,
+                rootMargin: "0px 0px -15% 0px"
+            }
+
+        );
+
+        slides.forEach(slide => {
+
+            observer.observe(slide);
+
+        });
+
+    }
+
+    /* =========================
+       SCROLL PROGRESS BAR
+    ========================= */
+
+    const progress = document.querySelector(".progress");
+
+    function updateProgress() {
+
+        const scrollTop = window.scrollY;
+
+        const totalHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const percentage = totalHeight > 0
+            ? scrollTop / totalHeight
+            : 0;
+
+        progress.style.transform =
+            `scaleX(${Math.min(1, Math.max(0, percentage))})`;
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateProgress,
+        { passive: true }
+    );
+
+    window.addEventListener("resize", updateProgress);
+
+    window.addEventListener("load", updateProgress);
+
+    document.querySelectorAll(".background").forEach(img => {
+        img.addEventListener("load", updateProgress);
+    });
+
+    updateProgress();
+
+});
+
+</script>
+<script>
+
+/* CUSTOM PIXEL CURSOR */
+
+{
+    const g = [
+        'X...........',
+        'XX..........',
+        'XoX.........',
+        'XooX........',
+        'XoooX.......',
+        'XooooX......',
+        'XoooooX.....',
+        'XooooooX....',
+        'XoooooooX...',
+        'XooooooooX..',
+        'XoooooXXXXX.',
+        'XooXooX.....',
+        'XoX.XooX....',
+        'XX..XooX....',
+        'X....XooX...',
+        '.....XooX...',
+        '.....XXXX...'
+    ];
+
+    const mk = f => {
+
+        let p = '';
+        let q = '';
+
+        g.forEach((r, y) => {
+
+            for (let x = 0; x < r.length; x++) {
+
+                const c = r[x];
+
+                if (c !== '.') {
+
+                    const d = `M${x} ${y}h1v1h-1z`;
+
+                    if (c === 'X') p += d;
+                    else q += d;
+
+                }
+            }
+        });
+
+        return `url("data:image/svg+xml,${encodeURIComponent(
+            `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='34' viewBox='0 0 12 17' shape-rendering='crispEdges'><path fill='#112250' d='${p}'/><path fill='${f}' d='${q}'/></svg>`
+        )}") 0 0`;
+    };
+
+    const st = document.createElement('style');
+
+    st.textContent = `
+        @media(pointer:fine) {
+
+            body, body * {
+                cursor:${mk('#F5F4F0')},default
+            }
+
+            body a, body a *,
+            body button, body button * {
+                cursor:${mk('#E7E2CE')},pointer
+            }
+
+        }
+    `;
+
+    document.head.appendChild(st);
+}
+
+</script>
+</body>
+</html>
