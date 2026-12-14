@@ -19,7 +19,7 @@ const P = [
         t: 'Pran Surgicals',
         c: 'Print &amp; Editorial',
         k: 3,
-        image: 'assets/images/pran-cover.png',
+        image: 'assets/images/pran-cover.webp',
         year: '2025 - 2026',
         role: 'Graphic Design & Layout',
         credits: 'Design by Carolin Prabu',
@@ -28,9 +28,9 @@ const P = [
         direction: 'A clean editorial approach with structured layouts, clear typography and a professional visual language.',
         // DESIGN PROCESS IMAGES
         processImages: [
-        // 'assets/images/pran/process/sketch.png',
-        // 'assets/images/pran/process/exploration.png',
-        // 'assets/images/pran/process/refinement.png'
+        // 'assets/images/pran/process/sketch.webp',
+        // 'assets/images/pran/process/exploration.webp',
+        // 'assets/images/pran/process/refinement.webp'
         ],
         // -----------------------------------------------------
         // FINAL OUTCOMES — CATEGORISED DELIVERABLES
@@ -43,23 +43,23 @@ const P = [
                 description: 'A 13-page digital brochure designed to introduce the company, its services, and its product range through a cohesive visual layout. The design combines clear information, thoughtful typography, and engaging visuals to create a professional brand presentation.',
                 images: [
                     {
-                        src: 'assets/images/pran/digibroc/db3.png',
+                        src: 'assets/images/pran/digibroc/db3.webp',
                         alt: 'Pran Surgicals product profile mockup'
                     },
                     {
-                        src: 'assets/images/pran/digibroc/db2.png',
+                        src: 'assets/images/pran/digibroc/db2.webp',
                         alt: 'Pran Surgicals product profile mockup'
                     },
                     {
-                        src: 'assets/images/pran/digibroc/db1.png',
+                        src: 'assets/images/pran/digibroc/db1.webp',
                         alt: 'Pran Surgicals product profile mockup'
                     },
                     {
-                        src: 'assets/images/pran/digibroc/db4.png',
+                        src: 'assets/images/pran/digibroc/db4.webp',
                         alt: 'Pran Surgicals product profile mockup'
                     },
                     {
-                        src: 'assets/images/pran/digibroc/db5.png',
+                        src: 'assets/images/pran/digibroc/db5.webp',
                         alt: 'Pran Surgicals product profile mockup'
                     },
                 ]
@@ -70,27 +70,27 @@ const P = [
                 description: 'A 70+ page product profile designed to showcase the company s extensive product range, specifications, and key details. The layout focuses on clear information hierarchy, consistent formatting, and easy navigation while maintaining a cohesive visual identity throughout.',
                 images: [
                     {
-                        src: 'assets/images/pran/proprof/prop1.png',
+                        src: 'assets/images/pran/proprof/prop1.webp',
                         alt: 'Pran Surgicals promotional pamphlet mockup'
                     },
                     {
-                        src: 'assets/images/pran/proprof/prop2.png',
+                        src: 'assets/images/pran/proprof/prop2.webp',
                         alt: 'Pran Surgicals promotional pamphlet mockup'
                     },
                     {
-                        src: 'assets/images/pran/proprof/prop3.png',
+                        src: 'assets/images/pran/proprof/prop3.webp',
                         alt: 'Pran Surgicals promotional pamphlet mockup'
                     },
                     {
-                        src: 'assets/images/pran/proprof/prop4.png',
+                        src: 'assets/images/pran/proprof/prop4.webp',
                         alt: 'Pran Surgicals promotional pamphlet mockup'
                     },
                     {
-                        src: 'assets/images/pran/proprof/prop5.png',
+                        src: 'assets/images/pran/proprof/prop5.webp',
                         alt: 'Pran Surgicals promotional pamphlet mockup'
                     },
                     {
-                        src: 'assets/images/pran/proprof/prop6.png',
+                        src: 'assets/images/pran/proprof/prop6.webp',
                         alt: 'Pran Surgicals promotional pamphlet mockup'
                     },
                 ]
@@ -101,23 +101,23 @@ const P = [
                 description: 'A collection of social media creatives designed to showcase products, communicate key information, and strengthen the brand digital presence. Each post uses engaging visuals, consistent typography, and cohesive brand elements to create a recognisable look across platforms.',
                 images: [
                     {
-                        src: 'assets/images/pran/socpost/1.png',
+                        src: 'assets/images/pran/socpost/1.webp',
                         alt: 'Pran Surgicals social media post 1'
                     },
                     {
-                        src: 'assets/images/pran/socpost/2.png',
+                        src: 'assets/images/pran/socpost/2.webp',
                         alt: 'Pran Surgicals social media post 1'
                     },
                     {
-                        src: 'assets/images/pran/socpost/3.png',
+                        src: 'assets/images/pran/socpost/3.webp',
                         alt: 'Pran Surgicals social media post 1'
                     },
                     {
-                        src: 'assets/images/pran/socpost/4.png',
+                        src: 'assets/images/pran/socpost/4.webp',
                         alt: 'Pran Surgicals social media post 1'
                     },
                     {
-                        src: 'assets/images/pran/socpost/5.png',
+                        src: 'assets/images/pran/socpost/5.webp',
                         alt: 'Pran Surgicals social media post 1'
                     },
                 ]
@@ -132,7 +132,7 @@ const P = [
         t: 'VANA',
         c: 'Botanical Skincare — Brand Identity',
         k: 2,
-        image: 'assets/images/VANA/vana.png',
+        image: 'assets/images/VANA/vana.webp',
         year: '2026',
         role: 'Brand strategy, visual identity, packaging & art direction',
         credits: 'Concept and design by Carolin Prabu',
