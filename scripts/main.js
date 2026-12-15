@@ -1000,3 +1000,23 @@ route();
         observer.observe(group);
     });
 })();
+
+/* ABOUT — JOURNAL HIGHLIGHT ANIMATION */
+
+const journalSection = document.querySelector('#ab');
+
+if (journalSection) {
+    const journalObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('journal-active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.15 }
+    );
+
+    journalObserver.observe(journalSection);
+}

@@ -4286,3 +4286,317 @@ section#ab + section {
         gap: 10px;
     }
 }
+
+/* =========================================
+   GLOBAL DOTTED PAPER BACKGROUND
+========================================= */
+
+:root {
+    --paper-grid: 20px;
+    --paper-dot-light: rgba(17, 34, 80, .16);
+    --paper-dot-dark: rgba(231, 226, 206, .20);
+}
+
+/* Light backgrounds, including hero */
+
+#top.hero,
+section[data-th="l"] {
+    background-image: radial-gradient(
+        circle at center,
+        var(--paper-dot-light) 1px,
+        transparent 1.2px
+    ) !important;
+
+    background-size: var(--paper-grid) var(--paper-grid) !important;
+    background-position: 0 0 !important;
+    background-repeat: repeat !important;
+}
+
+/* Dark backgrounds */
+
+section[data-th="d"],
+section.dk,
+#ct,
+.mq {
+    background-image: radial-gradient(
+        circle at center,
+        var(--paper-dot-dark) 1px,
+        transparent 1.2px
+    ) !important;
+
+    background-size: var(--paper-grid) var(--paper-grid) !important;
+    background-position: 0 0 !important;
+    background-repeat: repeat !important;
+}
+
+/* BRIGHT WHITE SECTIONS ONLY */
+
+/* BRIGHT WHITE SECTIONS ONLY */
+
+#top.hero,
+#work,
+section#ab,
+section:has(.pr) {
+    background-color: #FAF9F6 !important;
+}
+
+/* BRIGHTER CREAM PALETTE */
+
+:root {
+    --c: #F5EDD8;
+}
+
+/* ABOUT — BOLD TYPOGRAPHIC HEADINGS */
+
+#ab .tg .tg-heading,
+#ab .lt .mo {
+    font-family: var(--sa) !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    letter-spacing: -1.2px !important;
+    text-transform: lowercase !important;
+    line-height: 1.1;
+    color: var(--n) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 14px;
+}
+
+#ab .tg .tg-heading {
+    display: block !important;
+    flex-basis: 100%;
+}
+
+#ab .tg .tg-ai-heading {
+    margin-top: 24px;
+}
+
+#ab .tg .tg-heading::before,
+#ab .lt .mo::before {
+    display: none !important;
+}
+
+#ab .tg .tg-heading::after,
+#ab .lt .mo::after {
+    content: ".";
+    display: inline;
+    color: var(--n);
+}
+
+#ab .lt {
+    border-top: 1px solid var(--n);
+    padding-top: 28px;
+    margin-top: 36px;
+    gap: 32px;
+}
+
+#ab .lt .mo {
+    display: block;
+    font-size: 24px !important;
+}
+
+@media (max-width: 600px) {
+    #ab .tg .tg-heading {
+        font-size: 24px !important;
+    }
+
+    #ab .lt .mo {
+        font-size: 22px !important;
+    }
+}
+
+/* ABOUT — JOURNAL ANNOTATIONS */
+
+#ab .hl {
+    padding: 0 .07em;
+    background-repeat: no-repeat;
+    background-position: 0 85%;
+    background-size: 0% 65%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size .9s ease;
+}
+
+/* Pastel blue highlighter */
+
+#ab .hl-blue {
+    background-image: linear-gradient(
+        178deg,
+        transparent 4%,
+        rgba(164, 190, 224, .65) 5%,
+        rgba(164, 190, 224, .65) 94%,
+        transparent 96%
+    );
+}
+
+/* Soft yellow highlighter */
+
+#ab .hl-yellow {
+    background-image: linear-gradient(
+        179deg,
+        transparent 3%,
+        rgba(239, 214, 137, .65) 5%,
+        rgba(239, 214, 137, .65) 95%,
+        transparent 97%
+    );
+}
+
+/* Hand-drawn underline */
+
+#ab .pen-line {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #829BC0;
+    text-decoration-thickness: 1.3px;
+    text-underline-offset: 5px;
+}
+
+/* Double pen underline */
+
+#ab .pen-double {
+    text-decoration-line: underline;
+    text-decoration-style: double;
+    text-decoration-color: #112250;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+
+/* Highlight animation */
+
+#ab.journal-active .hl {
+    background-size: 100% 65%;
+}
+
+#ab .hl-yellow {
+    transition-delay: .4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ab .hl {
+        transition: none;
+        background-size: 100% 65%;
+    }
+}
+
+#ab p strong {
+    font-weight: 650;
+}
+
+/* ANIMATED HIGHLIGHTER STROKES */
+
+#ab .hl {
+    background-size: 0% 65%;
+    transition: none;
+}
+
+#ab.journal-active .hl {
+    animation: markerStroke 1.4s ease forwards;
+}
+
+#ab.journal-active .hl-blue {
+    animation-delay: .6s;
+}
+
+#ab.journal-active .hl-yellow {
+    animation-delay: 1.4s;
+}
+
+#ab.journal-active p:last-of-type .hl-blue {
+    animation-delay: 2.2s;
+}
+
+@keyframes markerStroke {
+    from {
+        background-size: 0% 65%;
+    }
+    to {
+        background-size: 100% 65%;
+    }
+}
+
+/* MOVING HAND-DRAWN WAVES */
+
+#ab .pen-line {
+    text-decoration: none;
+    padding-bottom: 5px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 -2 8 3 T16 3' fill='none' stroke='%23829BC0' stroke-width='1.4'/%3E%3C/svg%3E");
+
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 16px 6px;
+
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    animation: flowingInk 1.2s linear infinite;
+}
+
+@keyframes flowingInk {
+    from {
+        background-position: 0 100%;
+    }
+    to {
+        background-position: 16px 100%;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #ab .hl,
+    #ab.journal-active .hl {
+        animation: none;
+        background-size: 100% 65%;
+    }
+
+    #ab .pen-line {
+        animation: none;
+    }
+}
+
+/* HAND-DRAWN DOUBLE UNDERLINE ANIMATION */
+
+#ab .pen-double {
+    text-decoration: none;
+    padding-bottom: 6px;
+
+    background-image:
+        linear-gradient(#112250, #112250),
+        linear-gradient(#112250, #112250);
+
+    background-repeat: no-repeat;
+    background-position: left 90%, left 100%;
+    background-size: 0% 1px, 0% 1px;
+
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+#ab.journal-active .pen-double {
+    animation: drawDoubleLine 1.5s ease forwards;
+    animation-delay: 3s;
+}
+
+@keyframes drawDoubleLine {
+    0% {
+        background-size: 0% 1px, 0% 1px;
+    }
+
+    50% {
+        background-size: 100% 1px, 0% 1px;
+    }
+
+    100% {
+        background-size: 100% 1px, 100% 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ab.journal-active .pen-double {
+        animation: none;
+        background-size: 100% 1px, 100% 1px;
+    }
+}
