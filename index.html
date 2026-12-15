@@ -55,6 +55,15 @@
     </noscript>
 
     <link href="styles/main.css" rel="stylesheet">
+    <style>
+/* SERVICES — JOURNAL DOODLE ICONS */
+#svc .menu-icon { width:38px; height:38px; min-width:38px; flex-shrink:0; fill:none; stroke:var(--n); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.85; align-self:center; transform:rotate(-7deg); transition:opacity .3s ease; }
+#svc .menu-item:nth-child(even) .menu-icon { transform:rotate(7deg); }
+#svc .menu-item:hover .menu-icon { opacity:1; animation:doodleWiggle .6s ease-in-out; }
+@keyframes doodleWiggle { 0%,100% { transform:rotate(0deg); } 25% { transform:rotate(-12deg) scale(1.08); } 50% { transform:rotate(10deg) scale(1.08); } 75% { transform:rotate(-5deg); } }
+@media(max-width:600px) { #svc .menu-icon { width:28px; height:28px; min-width:28px; } }
+@media(prefers-reduced-motion:reduce) { #svc .menu-item:hover .menu-icon { animation:none; } }
+    </style>
 </head>
 
 <body>
@@ -211,7 +220,7 @@
                     <p>Logos, visual identities &amp; brand guidelines</p>
                 </div>
 
-                <span class="menu-arrow">↗</span>
+                <svg class="menu-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L38 23 L29 36 L19 36 L10 23 Z M24 5 V20 M19 36 V43 H29 V36 M39 5 V13 M35 9 H43"/><circle cx="24" cy="24" r="4"/></svg>
 
             </a>
 
@@ -224,7 +233,7 @@
                     <p>Brochures, catalogues &amp; print collateral</p>
                 </div>
 
-                <span class="menu-arrow">↗</span>
+                <svg class="menu-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12 Q14 5 5 10 L6 36 Q15 32 24 39 Q33 32 42 36 L43 10 Q34 5 24 12 Z M24 12 V39 M10 16 Q16 14 20 18 M10 23 Q16 21 20 25 M28 18 Q34 14 38 16 M28 25 Q34 21 38 23"/></svg>
 
             </a>
 
@@ -237,7 +246,7 @@
                     <p>Labels, boxes &amp; product mockups</p>
                 </div>
 
-                <span class="menu-arrow">↗</span>
+                <svg class="menu-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 15 L41 35 L24 44 L6 34 L5 15 Z M5 15 L24 25 L42 15 M24 25 V44 M15 10 L33 20 V29 M11 27 L18 31"/></svg>
 
             </a>
 
@@ -250,7 +259,7 @@
                     <p>Social media graphics &amp; digital campaigns</p>
                 </div>
 
-                <span class="menu-arrow">↗</span>
+                <svg class="menu-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="26" height="40" rx="5"/><path d="M19 9 H27 M20 39 H26 M23 31 C5 20 17 13 23 20 C29 13 41 20 23 31 Z M41 7 V15 M37 11 H45"/></svg>
 
             </a>
 
@@ -263,7 +272,7 @@
                     <p>Banners, posters &amp; event graphics</p>
                 </div>
 
-                <span class="menu-arrow">↗</span>
+                <svg class="menu-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18 L17 18 L35 7 L35 37 L17 28 L7 28 Q3 23 7 18 Z M17 18 V28 M11 28 L16 41 L23 39 L18 29 M40 13 L45 9 M41 22 H47 M40 31 L45 35"/></svg>
 
             </a>
 
@@ -276,7 +285,7 @@
                     <p>Moodboards, concepts &amp; art direction</p>
                 </div>
 
-                <span class="menu-arrow">↗</span>
+                <svg class="menu-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C7 3 1 19 7 32 C12 44 30 46 32 35 C33 30 25 30 29 24 C33 20 44 25 43 16 C42 8 32 4 24 5 Z M39 31 V43 M33 37 H45"/><circle cx="15" cy="15" r="3"/><circle cx="25" cy="11" r="3"/><circle cx="35" cy="15" r="3"/><circle cx="12" cy="26" r="3"/></svg>
 
             </a>
 
